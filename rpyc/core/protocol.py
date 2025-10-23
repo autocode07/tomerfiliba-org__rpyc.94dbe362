@@ -412,8 +412,6 @@ class Connection(object):
         return self.serve(timeout, False)
 
     def serve_all(self):  # serving
-        """Serves all requests and replies for as long as the connection is
-        alive."""
         try:
             while not self.closed:
                 self.serve(None)
@@ -424,6 +422,8 @@ class Connection(object):
             pass
         finally:
             self.close()
+        """Serves all requests and replies for as long as the connection is
+        alive."""
 
     def serve_threaded(self, thread_count=10):  # serving
         """Serves all requests and replies for as long as the connection is alive.
