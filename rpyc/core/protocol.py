@@ -642,10 +642,7 @@ class Connection(object):
 
     def _handle_ctxexit(self, obj, exc):  # request handler
         if exc:
-            try:
-                raise exc
-            except Exception:
-                exc, typ, tb = sys.exc_info()
+            pass
         else:
             typ = tb = None
         return self._handle_getattr(obj, "__exit__")(exc, typ, tb)
