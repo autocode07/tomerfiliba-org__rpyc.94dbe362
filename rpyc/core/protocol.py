@@ -608,7 +608,8 @@ class Connection(object):
         except Exception:
             raise
 
-    def _handle_hash(self, obj):  # request handler
+    def _handle_hash(self, obj):
+        """TODO: Implement this function"""
         return hash(obj)
 
     def _handle_call(self, obj, args, kwargs=()):  # request handler
