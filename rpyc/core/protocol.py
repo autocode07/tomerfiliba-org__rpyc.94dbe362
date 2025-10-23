@@ -353,9 +353,6 @@ class Connection(object):
         _callback = self._request_callbacks.pop(seq, None)
         if _callback is not None:
             _callback(is_exc, obj)
-        elif self._config["logger"] is not None:
-            debug_msg = 'Recieved {} seq {} and a related request callback did not exist'
-            self._config["logger"].debug(debug_msg.format(msg, seq))
 
     def _dispatch(self, data):  # serving---dispatch?
         msg, seq, args = brine.load(data)
